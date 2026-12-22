@@ -38,7 +38,7 @@ Your audio files are copied, never moved or changed.
 
 ## Tell me how it went
 
-[Leave feedback here](https://github.com/Bloomurian/sample-pack-studio/issues/new). These help most:
+[Leave quick feedback](https://bloomurian.com/sample-pack-studio/#feedback). It takes a few seconds and needs no account. You can also [open an issue](https://github.com/Bloomurian/sample-pack-studio/issues/new). These help most:
 
 1. Which Live version and computer are you on?
 2. Did it build a pack? If not, what did it say?
