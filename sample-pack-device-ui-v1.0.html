@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sample Pack Studio · Holistic Music Academy</title>
+<style>
+  /* Holistic Music Academy look (same tokens as sample-pack-studio-v1.0.html), sized for a 169px device strip */
+  :root {
+    --void: #04050d; --ink: #e9edff; --muted: #96a2cf; --gold: #f5d07a; --gold-d: #b98a2c;
+    --cyan: #7fdcff; --violet: #b59bff; --teal: #43e6c3; --danger: #ff7ea0; --line: rgba(127,220,255,.16);
+    --display: "Palatino", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --body: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; } [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; overflow: hidden; color: var(--ink); font: 11px/1.35 var(--body);
+    background: radial-gradient(ellipse at 10% -20%, rgba(181,155,255,.2), transparent 55%),
+                radial-gradient(ellipse at 100% 0%, rgba(127,220,255,.12), transparent 45%), var(--void); }
+  .dev { display: grid; grid-template-columns: 30% minmax(0, 1fr) 28%; gap: 7px; height: 100vh; width: 100vw; padding: 10px 14px; }
+  .col { min-height: 0; display: flex; flex-direction: column; gap: 5px; }
+  h1 { font: 400 17px var(--display); margin: 0; letter-spacing: .02em;
+    background: linear-gradient(100deg, #fff0bf, var(--gold) 40%, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .eyebrow { color: var(--gold); letter-spacing: .2em; font-size: 8px; text-transform: uppercase; }
+  label.k { color: var(--muted); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+  input[type=text] { font: inherit; color: var(--ink); background: rgba(4,5,13,.7); border: 1px solid var(--line); padding: 3px 6px; border-radius: 2px; width: 100%; outline: none; }
+  input[type=text]:focus { border-color: var(--cyan); }
+  .chk { display: flex; gap: 5px; align-items: flex-start; cursor: pointer; }
+  .chk input { accent-color: var(--gold); margin: 1px 0 0; }
+  .warn { color: var(--danger); }
+  .btn { --c: 6px; font: 600 11px var(--body); cursor: pointer; border: 0; padding: 6px 12px; letter-spacing: .04em;
+    clip-path: polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c)); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .primary { color: var(--void); background: linear-gradient(135deg, #fff0bf, var(--gold-d)); }
+  .ghost { color: var(--cyan); background: rgba(127,220,255,.08); box-shadow: inset 0 0 0 1px rgba(127,220,255,.45); }
+  .row { display: flex; gap: 6px; align-items: center; }
+  .panel { border: 1px solid var(--line); background: linear-gradient(180deg, rgba(16,25,60,.85), rgba(8,12,32,.9)); position: relative; min-height: 0; }
+  .panel::before { content: ""; position: absolute; top: -1px; left: -1px; width: 10px; height: 10px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+  .head { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 10px 3px; }
+  .head b { font: 400 13px var(--display); }
+  .head a { color: var(--cyan); cursor: pointer; font-size: 10px; }
+  .list { overflow-y: auto; flex: 1; min-height: 0; padding: 0 6px 6px; }
+  .trk { display: grid; grid-template-columns: 16px 1fr auto; gap: 5px; align-items: center; padding: 2px 3px; border-bottom: 1px solid rgba(127,220,255,.06); cursor: pointer; }
+  .trk:hover { background: rgba(127,220,255,.06); }
+  .trk input { accent-color: var(--gold); margin: 0; }
+  .trk .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tag { font-size: 9px; letter-spacing: .08em; color: var(--muted); }
+  .tag.midi { color: var(--violet); }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 0 4px; }
+  .stat .v { font: 400 18px var(--display); color: var(--gold); line-height: 1.1; }
+  .stat .v.cy { color: var(--cyan); } .stat .v.bad { color: var(--danger); }
+  .stat .l { color: var(--muted); font-size: 8.5px; letter-spacing: .12em; text-transform: uppercase; }
+  #status { color: var(--muted); font-size: 10px; min-height: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #status.ok { color: var(--teal); } #status.err { color: var(--danger); }
+  .bar { height: 3px; background: rgba(127,220,255,.12); } .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--cyan)); }
+  ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-thumb { background: rgba(127,220,255,.25); }
+</style>
+</head>
+<body>
+<div class="dev">
+  <div class="col">
+    <div><div class="eyebrow">Holistic Music Academy</div><h1>Sample Pack Studio</h1></div>
+    <div><label class="k" for="pack">Pack name</label><input id="pack" type="text" placeholder="from the project folder"></div>
+    <label class="chk"><input id="lic" type="checkbox"><span>Include licensed library sounds</span></label>
+    <label class="chk" id="ackRow" hidden><input id="ack" type="checkbox"><span class="warn">Personal use only. Not for sale. Pack is named _PERSONAL-USE-ONLY.</span></label>
+    <div class="row"><button class="btn primary" id="go" disabled>Build pack</button><button class="btn ghost" id="stop" hidden>Stop</button><button class="btn ghost" id="show" hidden>Show in Finder</button></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div id="status">Loading…</div>
+  </div>
+  <div class="col panel">
+    <div class="head"><b>Tracks to bounce</b><span><a id="all">all</a> · <a id="midi">synth/MIDI</a> · <a id="none">none</a></span></div>
+    <div class="list" id="tracks"></div>
+  </div>
+  <div class="col panel">
+    <div class="head"><b>In the pack</b><a id="rescan">rescan</a></div>
+    <div class="list">
+    <div class="stats">
+      <div class="stat"><div class="v" id="sCopy">–</div><div class="l">sounds to copy</div></div>
+      <div class="stat"><div class="v cy" id="sBounce">0</div><div class="l">tracks to bounce</div></div>
+      <div class="stat"><div class="v bad" id="sLic">–</div><div class="l">licensed files</div></div>
+      <div class="stat"><div class="v" id="sMiss">–</div><div class="l">missing on disk</div></div>
+    </div>
+    <div id="cats" class="tag" style="padding:4px 4px 0"></div>
+    </div>
+  </div>
+</div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let tracks = [], busy = false, lastDest = "";
+  // Inside Live: jweb's window.max. In a normal browser: a mock, for layout checks only.
+  const max = window.max || { outlet: (...a) => console.log("to Live:", ...a), bindInlet: () => {} };
+
+  const bounceSet = () => tracks.filter((t) => t.on).map((t) => t.index);
+  function setStatus(text, kind) { const s = $("status"); s.textContent = text; s.className = kind || ""; }
+  function refresh() {
+    $("sBounce").textContent = bounceSet().length;
+    const needAck = $("lic").checked;
+    $("ackRow").hidden = !needAck;
+    $("go").disabled = busy || !tracks.length || (needAck && !$("ack").checked);
+    $("stop").hidden = !busy;
+  }
+  function renderTracks() {
+    $("tracks").innerHTML = "";
+    for (const t of tracks) {
+      const row = document.createElement("label");
+      row.className = "trk";
+      row.innerHTML = `<input type="checkbox"${t.on ? " checked" : ""}><span class="n"></span>
+        <span class="tag ${t.midi ? "midi" : ""}">${t.group ? "group" : t.midi ? "MIDI · " + t.midiClips : "audio · " + t.audioClips}</span>`;
+      row.querySelector(".n").textContent = t.name;
+      row.querySelector("input").onchange = (e) => { t.on = e.target.checked; refresh(); };
+      $("tracks").appendChild(row);
+    }
+    refresh();
+  }
+  function pick(fn) { tracks.forEach((t) => (t.on = !t.group && fn(t))); renderTracks(); }
+  function showPlan(p) {
+    $("sCopy").textContent = p.toCopy;
+    $("sLic").textContent = p.licensed.length;
+    $("sMiss").textContent = p.missing;
+    $("cats").textContent = Object.keys(p.byCat).sort().map((k) => `${k} ${p.byCat[k]}`).join(" · ");
+    if (!$("pack").value) $("pack").placeholder = p.pack;
+  }
+
+  max.bindInlet("tracks", (json) => {
+    // Default: tick synth/MIDI tracks that have clips. Audio tracks are copied straight from disk.
+    tracks = JSON.parse(json).map((t) => Object.assign(t, { on: t.midi && t.midiClips > 0 && !t.group }));
+    renderTracks();
+  });
+  max.bindInlet("planned", (json) => showPlan(JSON.parse(json)));
+  max.bindInlet("status", (json) => { const s = JSON.parse(json); setStatus(s.text, s.kind); });
+  max.bindInlet("progress", (json) => {
+    const p = JSON.parse(json);
+    $("bar").style.width = Math.min(100, ((p.n - 1 + Math.min(1, p.pos / p.end)) / p.total) * 100) + "%";
+  });
+  max.bindInlet("idle", () => { busy = false; refresh(); });
+  max.bindInlet("built", (json) => {
+    const p = JSON.parse(json);
+    busy = false; lastDest = p.dest; showPlan(p); $("bar").style.width = "100%";
+    setStatus((p.personal ? "PERSONAL USE ONLY pack: " : "Pack ready: ") + p.dest.split("/").pop(), p.personal ? "err" : "ok");
+    $("show").hidden = false; refresh();
+  });
+  max.bindInlet("failed", (json) => { busy = false; setStatus("Error: " + JSON.parse(json).msg, "err"); refresh(); });
+
+  $("go").onclick = () => {
+    busy = true; $("show").hidden = true; $("bar").style.width = "0";
+    setStatus(bounceSet().length ? "Starting bounce. The song plays through once per track." : "Building…");
+    refresh();
+    max.outlet("build", JSON.stringify({ bounce: bounceSet(), include_licensed: $("lic").checked && $("ack").checked,
+      pack_name: $("pack").value.trim() }));
+  };
+  $("stop").onclick = () => max.outlet("cancel");
+  $("show").onclick = () => max.outlet("reveal", lastDest);
+  $("rescan").onclick = () => max.outlet("scan");
+  $("all").onclick = () => pick(() => true);
+  $("midi").onclick = () => pick((t) => t.midi);
+  $("none").onclick = () => pick(() => false);
+  $("lic").onchange = () => { $("ack").checked = false; refresh(); max.outlet("plan", JSON.stringify({ include_licensed: $("lic").checked })); };
+  $("ack").onchange = refresh;
+
+  max.outlet("scan");
+
+  if (!window.max) { // browser preview only
+    tracks = [["Kick", 0, 12, 0], ["Bass Synth", 1, 0, 8], ["Pads", 1, 0, 4], ["Vox Chops", 0, 30, 0], ["Drums", 0, 0, 0, 1], ["Lead", 1, 0, 6]]
+      .map((a, i) => ({ index: i, name: a[0], midi: !!a[1], audioClips: a[2], midiClips: a[3], group: !!a[4], on: !!a[1] && a[3] > 0 }));
+    renderTracks();
+    showPlan({ toCopy: 83, licensed: [{}, {}, {}], missing: 196, pack: "My Song", byCat: { "Kick oneshot": 4, "Synth loop": 11, "Review loop": 17 } });
+    setStatus("2058 audio clips on 6 tracks.");
+  }
+</script>
+</body>
+</html>
